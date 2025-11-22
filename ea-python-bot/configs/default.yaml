@@ -1,0 +1,63 @@
+# Trading configuration
+trading:
+  instrument: "BTC/USDT"  # Default instrument
+  timeframe: "4h"        # Default timeframe for trend strategy
+  initial_equity: 10000  # Initial capital
+  risk_per_trade: 0.5    # Risk per trade in percentage
+  max_positions: 3       # Maximum concurrent positions
+  max_drawdown: 20       # Maximum drawdown in percentage
+  daily_loss_limit: 2    # Daily loss limit in percentage
+  
+# Strategy parameters
+strategy:
+  trend:
+    ema_fast: 50
+    ema_slow: 200
+    adx_period: 14
+    adx_threshold: 20
+    atr_period: 14
+    atr_multiplier: 1.5
+    rr_ratio: 1.5
+  mean_rev:
+    enabled: false
+    rsi_period: 14
+    rsi_oversold: 30
+    rsi_overbought: 70
+    bb_period: 20
+    bb_std: 2
+    
+# Broker configuration
+broker:
+  type: "mock"  # Options: mock, ccxt, mt5
+  ccxt:
+    exchange: "binance"
+    sandbox: true
+  mt5:
+    login: 0
+    server: ""
+    password: ""
+    path: ""
+    
+# Backtesting configuration
+backtest:
+  start_date: "2018-01-01"
+  end_date: "2022-12-31"
+  commission: 0.1  # Percentage
+  slippage: 0.05   # Percentage
+  
+# Optimization settings
+optimization:
+  enabled: false
+  trials: 100
+  
+# Monitoring
+monitoring:
+  telegram:
+    enabled: false
+    token: ""
+    chat_id: ""
+    
+# Data settings
+data:
+  source: "csv"  # Options: csv, broker
+  path: "data/sample_ohlcv.csv"
